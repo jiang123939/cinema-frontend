@@ -71,14 +71,26 @@
 
     <script>
         // Mock movie data used before the real API is connected
-        const movieData = {
-            "1": {
-                title: "Interstellar",
-                date: "2024-02-10",
-                duration: 120,
-                desc: "Sci-Fi movie about space travel."
-            }
-        };
+      const movieData = {
+    "1": {
+        title: "Interstellar",
+        date: "2024-02-10",
+        duration: 120,
+        desc: "Sci-Fi movie about space travel."
+    },
+    "2": {
+        title: "Inception",
+        date: "2024-03-15",
+        duration: 130,
+        desc: "A thief enters people's dreams to steal secrets."
+    },
+    "3": {
+        title: "The Dark Knight",
+        date: "2024-04-20",
+        duration: 140,
+        desc: "Batman faces the Joker in Gotham City."
+    }
+};
 
         const params = new URLSearchParams(window.location.search);
         const movieId = params.get('id') || "1";

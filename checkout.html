@@ -2,38 +2,76 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- 今天修改的地方1：优化了网页标题 -->
+    <!-- Refined page title for the checkout step -->
     <title>Checkout - Cinema.International</title>
     <style>
         body { font-family: Arial, sans-serif; padding: 40px; max-width: 500px; margin: auto; }
         .form-group { margin-bottom: 15px; }
         label { font-weight: bold; }
-        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px;}
-        button { width: 100%; padding: 10px; background: #333; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; transition: background-color 0.3s; }
-        
-        /* 今天修改的地方2：增加了按钮悬停变色的过渡动画 */
+        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        /* Added hover color transition for better button feedback */
         button:hover { background: #4CAF50; }
+
+        .error-message {
+            color: #b00020;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 20px;
+        }
     </style>
 </head>
 <body>
     <h1>Complete Order</h1>
+
     <div class="form-group">
-        <label>Name:</label> <input type="text" id="userName" placeholder="John Doe">
+        <label for="userName">Name:</label>
+        <input type="text" id="userName" placeholder="John Doe">
     </div>
+
     <div class="form-group">
-        <label>Phone:</label> <input type="text" id="userPhone" placeholder="123456789">
+        <label for="userPhone">Phone:</label>
+        <input type="text" id="userPhone" placeholder="123456789">
     </div>
-    <button onclick="submitOrder()">Submit Order</button>
+
+    <button type="button" onclick="submitOrder()">Submit Order</button>
+
+    <!-- Visible error area keeps the validation feedback on the page -->
+    <p id="errorMessage" class="error-message" role="alert"></p >
+
     <script>
+        // Validate required fields before simulating the order submission.
+        // If validation fails, keep the user's current input so they can fix it.
         function submitOrder() {
-            const name = document.getElementById('userName').value;
-            const phone = document.getElementById('userPhone').value;
+            const nameInput = document.getElementById('userName');
+            const phoneInput = document.getElementById('userPhone');
+            const errorMessage = document.getElementById('errorMessage');
+
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+
+            // Error case: block submission when name or phone is empty
             if (!name || !phone) {
+                errorMessage.textContent = 'Error: Please fill in all fields!';
                 alert('Error: Please fill in all fields!');
                 return;
             }
+
+            // Clear previous error and simulate a successful POST request
+            errorMessage.textContent = '';
             alert(`Success! Order submitted for ${name}.`);
-            window.location.href = 'home.html'; 
+            window.location.href = 'home.html';
         }
     </script>
 </body>

@@ -2,27 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Navigation Menu</title>
   <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Shared navigation bar: black background with white links */
     nav {
       background-color: #333;
       padding: 15px;
       display: flex;
+      flex-wrap: wrap;
       gap: 20px;
+      align-items: center;
     }
+
     nav a {
       color: white;
       text-decoration: none;
-      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive layout: keep links usable on narrow mobile screens */
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Navigation menu for cinema website -->
-  <nav>
-    <a href="">Home</a >
-    <a href=" ">Movies</a >
-    <a href="/ticket">Ticket selection</a >
+  <!-- Navigation menu for the cinema website.
+       Keep href values aligned with the actual HTML filenames to avoid broken links. -->
+  <nav aria-label="Main navigation">
+    <a href=" ">Home</a >
+    <a href="home.html#movieList">Movies</a >
+    <a href="ticket.html">Ticket selection</a >
   </nav>
 </body>
 </html>

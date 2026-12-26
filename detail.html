@@ -51,7 +51,7 @@
     </style>
 </head>
 <body>
-    <a href=" ">&larr; Back to Home</a >
+    <a href="home.html">&larr; Back to Home</a >
 
     <div class="detail-container">
         <!-- Fallback to a placeholder block if the poster URL is missing or broken -->
@@ -74,18 +74,21 @@
       const movieData = {
     "1": {
         title: "Interstellar",
+        poster: "https://dummyimage.com/250x350/333/fff&text=Interstellar",
         date: "2024-02-10",
         duration: 120,
         desc: "Sci-Fi movie about space travel."
     },
     "2": {
         title: "Inception",
+        poster: "https://dummyimage.com/250x350/333/fff&text=Inception",
         date: "2024-03-15",
         duration: 130,
         desc: "A thief enters people's dreams to steal secrets."
     },
     "3": {
         title: "The Dark Knight",
+        poster: "https://dummyimage.com/250x350/333/fff&text=The+Dark+Knight",
         date: "2024-04-20",
         duration: 140,
         desc: "Batman faces the Joker in Gotham City."
@@ -111,6 +114,7 @@
             titleEl.textContent = movie.title;
             metaEl.textContent = `Release: ${movie.date} | Duration: ${movie.duration} min`;
             descEl.textContent = movie.desc;
+            posterEl.src = movie.poster;
         }
 
         // If poster fails to load, replace the broken image with a visible fallback block

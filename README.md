@@ -7,8 +7,8 @@ Frontend for an online cinema ticket booking web app built with HTML5, CSS3, and
 - Homepage movie list with posters, titles, and release dates
 - Movie detail page with mock data and missing-poster fallback
 - Shared responsive navigation menu
-- Interactive seat selection grid
-- Checkout form with empty-field validation
+- Interactive seat selection grid with a visible selected-seat summary
+- Checkout form with empty-field validation and an order summary showing the selected seats
 - Responsive desktop and mobile layout
 
 ## Project Structure
@@ -47,8 +47,9 @@ http://127.0.0.1:5500/home.html
 
 1. Open `home.html` — movie cards should render.
 2. Click a movie — should navigate to `detail.html` with mock data.
-3. Open `ticket.html` — seat grid should render and clicking seats should toggle selection.
-4. Open `checkout.html` — submitting empty form should show `Please fill in all fields`.
+3. Open `ticket.html` — seat grid should render, clicking seats toggles selection, and the summary lists the chosen seat numbers.
+4. Confirming tickets navigates to `checkout.html` with the selected seats shown in the order summary.
+5. Opening `checkout.html` without seats shows a no-seats warning; submitting an empty form shows `Please fill in all fields`.
 
 ## Documentation
 

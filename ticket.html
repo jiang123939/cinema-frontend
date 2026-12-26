@@ -67,6 +67,13 @@
             min-height: 20px;
         }
 
+        .selected-summary {
+            margin-top: 14px;
+            font-size: 15px;
+            color: #333;
+            min-height: 20px;
+        }
+
         /* Responsive adjustment for narrow mobile screens */
         @media (max-width: 480px) {
             body { padding: 20px 12px; }
@@ -107,10 +114,24 @@
 
     <!-- Visible area for seat selection validation feedback -->
     <p id="errorMessage" class="error-message" role="alert"></p >
+    <p id="selectedSummary" class="selected-summary"></p>
 
     <script>
         const grid = document.getElementById('seatGrid');
         const errorMessage = document.getElementById('errorMessage');
+        const summary = document.getElementById('selectedSummary');
+
+        // Read the currently selected seat numbers
+        function selectedSeatNumbers() {
+            return Array.from(document.querySelectorAll('.seat.selected'))
+                .map(seat => seat.innerText.trim());
+        }
+
+        // Refresh the visible selected-seat summary
+        function updateSummary() {
+            const nums = selectedSeatNumbers();
+            summary.textContent = nums.length ? `Selected seats: ${nums.join(', ')}` : 'No seats selected yet.';
+        }
 
         // Generate 40 seats dynamically and bind click events
         for (let i = 1; i <= 40; i++) {
@@ -122,25 +143,29 @@
             seat.onclick = () => {
                 seat.classList.toggle('selected');
                 errorMessage.textContent = '';
+                updateSummary();
             };
 
             grid.appendChild(seat);
         }
 
+        updateSummary();
+
         // Validate selected seats before navigating to checkout
         function confirmSelection() {
-            const selectedSeats = document.querySelectorAll('.seat.selected');
+            const nums = selectedSeatNumbers();
 
             // Error case: block confirmation when no seat is selected
-            if (selectedSeats.length === 0) {
+            if (nums.length === 0) {
                 errorMessage.textContent = 'Please select at least one seat before confirming.';
                 alert('Please select at least one seat before confirming.');
                 return;
             }
 
-            // Proceed to checkout when at least one seat is selected
+            // Pass the selected seat numbers to the checkout page
             errorMessage.textContent = '';
-            window.location.href = 'checkout.html';
+            const params = new URLSearchParams({ seats: nums.join(',') });
+            window.location.href = 'checkout.html?' + params.toString();
         }
     </script>
 </body>
